@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Paper Summarizer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Research Paper Summarizer</h1>
+  <span id="status" class="badge"></span>
+</header>
+
+<main class="layout">
+  <!-- LEFT: upload + document info -->
+  <aside class="panel" id="left">
+    <div id="drop" class="drop" tabindex="0">
+      <strong>Drop a research paper (PDF)</strong>
+      <span>or click to choose a file</span>
+      <input id="file" type="file" accept="application/pdf" hidden>
+    </div>
+    <label class="inline"><input type="checkbox" id="forceOcr"> Force OCR (for poor scans)</label>
+    <div id="uploadMsg" class="muted"></div>
+
+    <section id="docInfo" hidden>
+      <h2 id="docTitle"></h2>
+      <p id="docAuthors" class="muted"></p>
+      <p class="muted small" id="docStats"></p>
+      <details><summary>Abstract</summary><p id="docAbstract" class="small"></p></details>
+      <h3>Outline</h3>
+      <ul id="outline" class="outline"></ul>
+    </section>
+  </aside>
+
+  <!-- CENTER: summary + chat -->
+  <section class="panel" id="center">
+    <nav class="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="chat">Chat with paper</button>
+    </nav>
+
+    <div id="tab-summary" class="tabpane">
+      <div class="controls">
+        <div>
+          <div class="lbl">Style</div>
+          <div class="seg" id="modeSeg">
+            <button data-v="overview">Overview</button>
+            <button data-v="detailed" class="on">Detailed</button>
+            <button data-v="beginner">Beginner</button>
+            <button data-v="technical">Technical</button>
+          </div>
+        </div>
+        <div>
+          <div class="lbl">Length</div>
+          <div class="seg" id="lenSeg">
+            <button data-v="short">Short</button>
+            <button data-v="medium" class="on">Medium</button>
+            <button data-v="long">Long</button>
+          </div>
+        </div>
+        <div class="grow">
+          <div class="lbl">Sections</div>
+          <div id="secChecks" class="checks"></div>
+        </div>
+        <button id="genBtn" class="primary" disabled>Generate summary</button>
+      </div>
+      <div id="summaryOut" class="out"><p class="muted">Upload a paper, choose a style and length, then generate.</p></div>
+      <div class="actions" id="sumActions" hidden>
+        <button id="copyBtn">Copy Markdown</button>
+        <button id="dlBtn">Download .md</button>
+      </div>
+    </div>
+
+    <div id="tab-chat" class="tabpane" hidden>
+      <div id="chatLog" class="chatlog"></div>
+      <div id="suggest" class="suggest"></div>
+      <div class="chatbox">
+        <textarea id="q" rows="2" placeholder='Ask e.g. "Why did the authors use a CNN?" or "What does Table 2 show?"' disabled></textarea>
+        <button id="sendBtn" class="primary" disabled>Send</button>
+      </div>
+      <div class="muted small">Answers use only the uploaded paper. Click a page chip to jump to it. Reader level follows the Style setting.</div>
+    </div>
+  </section>
+
+  <!-- RIGHT: viewer -->
+  <aside class="panel" id="right">
+    <nav class="tabs">
+      <button class="tab active" data-vtab="pdf">PDF</button>
+      <button class="tab" data-vtab="text">Extracted text</button>
+    </nav>
+    <div id="v-pdf" class="vpane"><iframe id="pdfFrame" title="PDF viewer"></iframe></div>
+    <div id="v-text" class="vpane" hidden>
+      <div class="muted small" id="pageInfo"></div>
+      <pre id="pageText" class="pagetext"></pre>
+    </div>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
